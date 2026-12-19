@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Profiling & Goal Onboarding — BITE & BLISS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="light">
+
+  <!-- ================= TOP NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="flex items-center gap-3 no-underline">
+        <div class="brand-emblem">B</div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-black text-lg tracking-tight" style="color: var(--brand-forest);">BITE & BLISS</span>
+            <span class="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-full text-white bg-emerald-600">ONBOARDING</span>
+          </div>
+          <p class="text-[10px] -mt-1 font-medium hidden sm:block" style="color: var(--text-faint);">9-Step Personalization Engine</p>
+        </div>
+      </a>
+
+      <nav class="nav-tab-group hidden md:flex">
+        <a href="index.html" class="nav-tab-link">Home</a>
+        <a href="onboarding.html" class="nav-tab-link active">Health Onboarding</a>
+        <a href="kitchen.html" class="nav-tab-link">Smart Kitchen</a>
+        <a href="reviews.html" class="nav-tab-link">Famous Recipes ★</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleTheme()" class="p-2 rounded-xl border" style="border-color: var(--border-subtle); background-color: var(--bg-card);" title="Toggle Theme">
+          <span id="theme-btn-icon">🌙</span>
+        </button>
+        <a href="kitchen.html" class="text-xs font-bold text-emerald-600 hover:underline">
+          Skip to Kitchen →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= WIZARD CONTAINER ================= -->
+  <main class="flex-1 py-10 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto space-y-6">
+      
+      <!-- Progress Bar Card -->
+      <div class="card p-4">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span id="wizard-step-label" style="color: var(--brand-forest);">Step 1 of 9: Personal Baseline</span>
+          <span id="wizard-progress-label" class="font-mono text-emerald-600">11% Complete</span>
+        </div>
+        <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--bg-surface);">
+          <div id="wizard-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 11%; background: linear-gradient(90deg, var(--brand-forest), var(--vitality-sprout));"></div>
+        </div>
+      </div>
+
+      <!-- Step Card Box -->
+      <div class="card p-6 sm:p-8 space-y-6">
+        
+        <!-- STEP 1: Personal Baseline -->
+        <div id="step-1" class="space-y-6">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-600 uppercase">Step 01 • Physiology</span>
+            <h2 class="text-2xl font-extrabold mt-1">Tell us a bit about yourself</h2>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">Used to calculate your baseline metabolic rate (BMR). Optional fields can be skipped.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">First Name</label>
+              <input type="text" id="ob-name" value="Alex" class="w-full text-xs p-3 rounded-xl border bg-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500" style="border-color: var(--border-subtle);">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Age</label>
+              <input type="number" id="ob-age" value="29" class="w-full text-xs p-3 rounded-xl border bg-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500" style="border-color: var(--border-subtle);">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-2">Activity Level</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="selectActivity('Light', this)" class="opt-activity p-3.5 rounded-xl border text-xs font-semibold text-left transition-all" style="border-color: var(--border-subtle);">
+                🛋️ Lightly Active
+                <div class="text-[10px] font-normal mt-0.5" style="color: var(--text-muted);">Desk work, 1-2 walks/week</div>
+              </button>
+              <button type="button" onclick="selectActivity('Moderate', this)" class="opt-activity p-3.5 rounded-xl border text-xs font-semibold text-left transition-all border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+                🏃 Moderately Active
+                <div class="text-[10px] font-normal mt-0.5" style="color: var(--text-muted);">3-4 workouts per week</div>
+              </button>
+              <button type="button" onclick="selectActivity('High', this)" class="opt-activity p-3.5 rounded-xl border text-xs font-semibold text-left transition-all" style="border-color: var(--border-subtle);">
+                ⚡ High Intensity
+                <div class="text-[10px] font-normal mt-0.5" style="color: var(--text-muted);">Daily athlete training</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Primary Goals -->
+        <div id="step-2" class="space-y-6 hidden">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-600 uppercase">Step 02 • Objectives</span>
+            <h2 class="text-2xl font-extrabold mt-1">What is your primary wellness target?</h2>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">Choose one or more. This calibrates your personalized recipe rankings.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div onclick="toggleGoal('muscle_gain', this)" class="p-4 rounded-xl border cursor-pointer border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              <div class="text-xl">💪</div>
+              <div class="text-xs font-bold mt-1">Muscle Gain & Recovery</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">High protein density (1.6 - 2.0g/kg)</div>
+            </div>
+            <div onclick="toggleGoal('glucose_balance', this)" class="p-4 rounded-xl border cursor-pointer border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              <div class="text-xl">⚖️</div>
+              <div class="text-xs font-bold mt-1">Insulin & Glucose Balance</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">Low glycemic index, slow-burning complex carbs</div>
+            </div>
+            <div onclick="toggleGoal('weight_loss', this)" class="p-4 rounded-xl border cursor-pointer" style="border-color: var(--border-subtle);">
+              <div class="text-xl">🔥</div>
+              <div class="text-xs font-bold mt-1">Metabolic Weight Loss</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">Satiating soluble fiber & controlled caloric deficit</div>
+            </div>
+            <div onclick="toggleGoal('gut_health', this)" class="p-4 rounded-xl border cursor-pointer" style="border-color: var(--border-subtle);">
+              <div class="text-xl">🌱</div>
+              <div class="text-xs font-bold mt-1">Gut Health & Digestion</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">Prebiotic fibers & botanical microbiome diversity</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Chronic Conditions -->
+        <div id="step-3" class="space-y-6 hidden">
+          <div>
+            <span class="text-xs font-mono font-bold text-amber-600 uppercase">Step 03 • Health Guidance</span>
+            <h2 class="text-2xl font-extrabold mt-1">Do you manage any chronic health conditions?</h2>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">Diet-aware recipes adapt automatically to protect biomarker targets.</p>
+          </div>
+
+          <div class="p-3 rounded-xl border text-xs flex items-center gap-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <span>ℹ️</span>
+            <span>Recipes will adjust sodium, saturated fats, and sugar spikes according to medical parameters.</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="toggleCondition('pcos', this)" class="p-3 rounded-xl border text-xs font-bold text-center border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              PCOS
+            </button>
+            <button type="button" onclick="toggleCondition('diabetes', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              Type 2 Diabetes
+            </button>
+            <button type="button" onclick="toggleCondition('hypertension', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              Hypertension
+            </button>
+            <button type="button" onclick="toggleCondition('cholesterol', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              High Cholesterol
+            </button>
+            <button type="button" onclick="toggleCondition('gerd', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              Acid Reflux / GERD
+            </button>
+            <button type="button" onclick="toggleCondition('none', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              None / Skip
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Safety-Critical Allergies & Intolerances -->
+        <div id="step-4" class="space-y-6 hidden">
+          <div class="p-3.5 rounded-xl border flex items-center gap-3" style="background-color: var(--alert-persimmon-bg); border-color: var(--alert-persimmon); color: var(--alert-persimmon);">
+            <span class="text-2xl">🛡️</span>
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider">Safety-Critical Guardrail</div>
+              <div class="text-[11px]">Selected items will be PERMANENTLY excluded from all recipes and AI assistant substitutions.</div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-extrabold mt-1">Select your allergies & intolerances</h2>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">Never hidden in recommendations. Safety first.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" onclick="toggleAllergy('tree_nuts', this)" class="p-3 rounded-xl border text-xs font-bold text-center border-red-500 bg-red-50 dark:bg-red-950/40 text-red-600">
+              🥜 Tree Nuts
+            </button>
+            <button type="button" onclick="toggleAllergy('dairy', this)" class="p-3 rounded-xl border text-xs font-bold text-center border-red-500 bg-red-50 dark:bg-red-950/40 text-red-600">
+              🥛 Dairy / Lactose
+            </button>
+            <button type="button" onclick="toggleAllergy('gluten', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🌾 Gluten / Celiac
+            </button>
+            <button type="button" onclick="toggleAllergy('eggs', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🥚 Eggs
+            </button>
+            <button type="button" onclick="toggleAllergy('shellfish', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🦐 Shellfish
+            </button>
+            <button type="button" onclick="toggleAllergy('soy', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🫘 Soy
+            </button>
+            <button type="button" onclick="toggleAllergy('fish', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🐟 Fish
+            </button>
+            <button type="button" onclick="toggleAllergy('sesame', this)" class="p-3 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              Sesame
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 5: Diet Style -->
+        <div id="step-5" class="space-y-6 hidden">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-600 uppercase">Step 05 • Philosophy</span>
+            <h2 class="text-2xl font-extrabold mt-1">Which dietary style fits you best?</h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="selectDiet('Mediterranean', this)" class="diet-btn p-3.5 rounded-xl border text-xs font-bold text-center border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              🥦 Mediterranean
+            </button>
+            <button type="button" onclick="selectDiet('High-Protein', this)" class="diet-btn p-3.5 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🥩 High Protein Omnivore
+            </button>
+            <button type="button" onclick="selectDiet('Vegetarian', this)" class="diet-btn p-3.5 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🥑 Vegetarian
+            </button>
+            <button type="button" onclick="selectDiet('Vegan', this)" class="diet-btn p-3.5 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🌱 100% Vegan
+            </button>
+            <button type="button" onclick="selectDiet('Keto', this)" class="diet-btn p-3.5 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              🥓 Keto / Low Carb
+            </button>
+            <button type="button" onclick="selectDiet('No Preference', this)" class="diet-btn p-3.5 rounded-xl border text-xs font-bold text-center" style="border-color: var(--border-subtle);">
+              No Strict Preference
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 6: Cuisine Preferences -->
+        <div id="step-6" class="space-y-6 hidden">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-600 uppercase">Step 06 • Palate</span>
+            <h2 class="text-2xl font-extrabold mt-1">What cuisines do you love to eat?</h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="toggleCuisine('Indian Regional', this)" class="p-3 rounded-xl border text-xs font-semibold text-center border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              🍛 Indian Regional
+            </button>
+            <button type="button" onclick="toggleCuisine('Mediterranean / Greek', this)" class="p-3 rounded-xl border text-xs font-semibold text-center border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              🫒 Mediterranean
+            </button>
+            <button type="button" onclick="toggleCuisine('East Asian & Wok', this)" class="p-3 rounded-xl border text-xs font-semibold text-center border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              🥢 East Asian
+            </button>
+            <button type="button" onclick="toggleCuisine('Mexican & Latin', this)" class="p-3 rounded-xl border text-xs font-semibold text-center" style="border-color: var(--border-subtle);">
+              🌮 Mexican & Latin
+            </button>
+            <button type="button" onclick="toggleCuisine('Middle Eastern', this)" class="p-3 rounded-xl border text-xs font-semibold text-center" style="border-color: var(--border-subtle);">
+              🧆 Middle Eastern
+            </button>
+            <button type="button" onclick="toggleCuisine('Continental Modern', this)" class="p-3 rounded-xl border text-xs font-semibold text-center" style="border-color: var(--border-subtle);">
+              🥗 Continental
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 7: Cooking Skill -->
+        <div id="step-7" class="space-y-6 hidden">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-600 uppercase">Step 07 • Comfort</span>
+            <h2 class="text-2xl font-extrabold mt-1">What is your cooking comfort level?</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div onclick="selectSkill('Beginner / Quick Cook', this)" class="skill-card p-4 rounded-xl border cursor-pointer" style="border-color: var(--border-subtle);">
+              <div class="text-2xl">🍳</div>
+              <div class="text-xs font-bold mt-2">Beginner / Quick Cook</div>
+              <div class="text-[10px] mt-1" style="color: var(--text-muted);">Under 20 mins, 1-pan meals, basic chopping.</div>
+            </div>
+            <div onclick="selectSkill('Intermediate Home Cook', this)" class="skill-card p-4 rounded-xl border cursor-pointer border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              <div class="text-2xl">🔪</div>
+              <div class="text-xs font-bold mt-2">Intermediate Home Cook</div>
+              <div class="text-[10px] mt-1" style="color: var(--text-muted);">Comfortable with multi-step searing & spices.</div>
+            </div>
+            <div onclick="selectSkill('Advanced Gourmet', this)" class="skill-card p-4 rounded-xl border cursor-pointer" style="border-color: var(--border-subtle);">
+              <div class="text-2xl">👨‍🍳</div>
+              <div class="text-xs font-bold mt-2">Advanced Gourmet</div>
+              <div class="text-[10px] mt-1" style="color: var(--text-muted);">Complex reductions, searing, elaborate prep.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 8: Kitchen Rhythm & Meal Cadence -->
+        <div id="step-8" class="space-y-6 hidden">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-600 uppercase">Step 08 • Rhythm</span>
+            <h2 class="text-2xl font-extrabold mt-1">How do you prefer to cook during the week?</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div onclick="selectCadence('Daily Fresh Cooking', this)" class="cadence-card p-4 rounded-xl border cursor-pointer border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40">
+              <div class="text-2xl">⚡</div>
+              <div class="text-xs font-bold mt-2">Daily Fresh Cooking</div>
+              <div class="text-[10px] mt-1" style="color: var(--text-muted);">Quick 15-25 min rapid meals every evening.</div>
+            </div>
+            <div onclick="selectCadence('Cook 3x Per Week', this)" class="cadence-card p-4 rounded-xl border cursor-pointer" style="border-color: var(--border-subtle);">
+              <div class="text-2xl">🍲</div>
+              <div class="text-xs font-bold mt-2">Cook 3x Per Week</div>
+              <div class="text-[10px] mt-1" style="color: var(--text-muted);">Cook once, eat twice (planned leftovers).</div>
+            </div>
+            <div onclick="selectCadence('Sunday Batch Prep', this)" class="cadence-card p-4 rounded-xl border cursor-pointer" style="border-color: var(--border-subtle);">
+              <div class="text-2xl">🍱</div>
+              <div class="text-xs font-bold mt-2">Sunday Batch Prep</div>
+              <div class="text-[10px] mt-1" style="color: var(--text-muted);">Batch cook grains, proteins, and sauces once.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 9: Calculated Macro Targets & Review -->
+        <div id="step-9" class="space-y-6 hidden">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-600 uppercase">Step 09 • Blueprint</span>
+            <h2 class="text-2xl font-extrabold mt-1">Your Calculated Nutrition Blueprint</h2>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">Derived automatically from your activity and PCOS/muscle goals via the Mifflin-St Jeor equation.</p>
+          </div>
+
+          <!-- Macro Values Display -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <div>
+              <div class="text-[10px] font-mono font-semibold" style="color: var(--text-muted);">Daily Calories</div>
+              <div class="text-xl font-extrabold font-mono text-emerald-600" id="macro-cal-val">2,050</div>
+              <div class="text-[10px]" style="color: var(--text-faint);">kcal / day</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono font-semibold" style="color: var(--text-muted);">Protein Target</div>
+              <div class="text-xl font-extrabold font-mono text-emerald-500" id="macro-pro-val">135g</div>
+              <div class="text-[10px]" style="color: var(--text-faint);">26% Energy</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono font-semibold" style="color: var(--text-muted);">Complex Carbs</div>
+              <div class="text-xl font-extrabold font-mono text-amber-500" id="macro-carb-val">180g</div>
+              <div class="text-[10px]" style="color: var(--text-faint);">Low-GI carbs</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono font-semibold" style="color: var(--text-muted);">Healthy Fats</div>
+              <div class="text-xl font-extrabold font-mono" id="macro-fat-val">68g</div>
+              <div class="text-[10px]" style="color: var(--text-faint);">Omega-3 focus</div>
+            </div>
+          </div>
+
+          <!-- Summary Chips Box -->
+          <div class="p-4 rounded-2xl border space-y-2 text-xs" style="background-color: var(--bg-card); border-color: var(--border-subtle);">
+            <div class="font-bold">Active Profile Summary:</div>
+            <div id="review-summary-chips">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation Footer -->
+        <div class="pt-6 border-t flex items-center justify-between" style="border-color: var(--border-subtle);">
+          <button type="button" id="wizard-prev-btn" onclick="prevStep()" class="btn-secondary btn-sm opacity-50 cursor-not-allowed" disabled>
+            ← Back
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="skipStep()" class="text-xs font-semibold hover:underline px-3 py-2" style="color: var(--text-muted);">
+              Skip for now
+            </button>
+            <button type="button" id="wizard-next-btn" onclick="nextStep()" class="btn-primary btn-sm">
+              Next Step →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>

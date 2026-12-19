@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BITE & BLISS — AI-Powered Personal Nutrition & Smart Pantry Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Tailwind for utility layout -->
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="light">
+
+  <!-- ================= TOP NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 no-underline">
+        <div class="brand-emblem">B</div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-black text-lg tracking-tight" style="color: var(--brand-forest);">BITE & BLISS</span>
+            <span class="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-full text-white bg-emerald-600">AI 2.0</span>
+          </div>
+          <p class="text-[10px] -mt-1 font-medium hidden sm:block" style="color: var(--text-faint);">Smart Pantry • Condition-Aware Nutrition</p>
+        </div>
+      </a>
+
+      <!-- Page Links -->
+      <nav class="nav-tab-group hidden md:flex">
+        <a href="index.html" class="nav-tab-link active">Home</a>
+        <a href="onboarding.html" class="nav-tab-link">Health Onboarding</a>
+        <a href="kitchen.html" class="nav-tab-link">Smart Kitchen</a>
+        <a href="reviews.html" class="nav-tab-link">Famous Recipes ★</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Persistent Safety Indicator -->
+        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border" style="background-color: var(--alert-persimmon-bg); border-color: var(--alert-persimmon); color: var(--alert-persimmon);">
+          <span>🛡️</span>
+          <span>Allergen Shield Active</span>
+        </div>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button onclick="toggleTheme()" class="p-2 rounded-xl border transition-transform hover:scale-105" style="border-color: var(--border-subtle); background-color: var(--bg-card);" title="Toggle Light/Dark Theme">
+          <span id="theme-btn-icon">🌙</span>
+        </button>
+
+        <!-- Sign In Button -->
+        <button onclick="openAuthModal('login')" class="btn-secondary btn-sm">
+          Log In
+        </button>
+
+        <!-- Primary CTA -->
+        <a href="kitchen.html" class="btn-primary btn-sm hidden sm:inline-flex">
+          🍳 Open Kitchen
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative overflow-hidden py-16 lg:py-24 px-4 sm:px-6">
+    <!-- Ambient Radial Glow -->
+    <div class="pulse-ambient absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-3xl opacity-20 pointer-events-none" style="background: radial-gradient(circle, var(--vitality-sprout), var(--brand-forest));"></div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column: Pitch & Headline Selector -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-bold" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--brand-forest);">
+          <span class="w-2 h-2 rounded-full animate-ping" style="background-color: var(--vitality-sprout);"></span>
+          <span>Zero Food Waste • Personalized Health Profiling</span>
+        </div>
+
+        <!-- 3-Way Headline Selector -->
+        <div>
+          <div class="flex items-center justify-center lg:justify-start gap-1 mb-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider font-semibold" style="color: var(--text-faint);">Headline Angle:</span>
+            <button onclick="setHeadline(0)" id="hbtn-0" class="text-[11px] px-2 py-0.5 rounded border font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">Empowerment</button>
+            <button onclick="setHeadline(1)" id="hbtn-1" class="text-[11px] px-2 py-0.5 rounded border font-medium text-stone-500">Defying Gravity</button>
+            <button onclick="setHeadline(2)" id="hbtn-2" class="text-[11px] px-2 py-0.5 rounded border font-medium text-stone-500">Direct Value</button>
+          </div>
+
+          <h1 id="hero-headline" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Unlock Your Personalized Path to Healthy Eating.
+          </h1>
+        </div>
+
+        <p class="text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed" style="color: var(--text-muted);">
+          Tell us your goals and what is in your kitchen; AI turns it into healthy, personalized recipes and guides you through cooking them. Formulated for condition awareness, zero food waste, and complete allergen safety.
+        </p>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <a href="onboarding.html" class="btn-primary w-full sm:w-auto text-center">
+            Start Your Culinary Journey →
+          </a>
+          <a href="kitchen.html" class="btn-secondary w-full sm:w-auto text-center">
+            Try Smart Kitchen Demo
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-3 text-xs font-semibold" style="color: var(--text-muted);">
+          <div class="flex items-center gap-1.5"><span class="text-emerald-500 font-bold">✓</span> Allergy Shield Always Visible</div>
+          <div class="flex items-center gap-1.5"><span class="text-emerald-500 font-bold">✓</span> Condition-Aware (PCOS, Diabetes)</div>
+          <div class="flex items-center gap-1.5"><span class="text-emerald-500 font-bold">✓</span> Time to Recipe Under 2 Minutes</div>
+        </div>
+      </div>
+
+      <!-- Right Column: Floating Levitation Dish & Satellites -->
+      <div class="lg:col-span-5 relative flex items-center justify-center min-h-[380px]">
+        
+        <!-- Central Floating Plate -->
+        <div class="relative z-10 w-72 h-72 sm:w-80 sm:h-80 rounded-full border-4 shadow-2xl p-3 transition-transform hover:scale-105 duration-500" style="background-color: var(--bg-card); border-color: var(--accent-champagne); box-shadow: var(--float-shadow);">
+          <div class="w-full h-full rounded-full overflow-hidden relative bg-gradient-to-tr from-emerald-950 via-stone-800 to-amber-950 flex flex-col items-center justify-center text-center p-6 text-white">
+            <span class="text-5xl mb-2">🥗</span>
+            <h3 class="text-lg font-bold">Warm Salmon & Quinoa Bowl</h3>
+            <p class="text-[11px] opacity-80 mt-1">38g Protein • Low GI • Tree Nut Safe</p>
+            <div class="mt-3 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-white/20 backdrop-blur-sm">
+              Generated from 5 Pantry Items
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Token 1: Avocado -->
+        <div class="floating-token animate-float-1 -top-4 left-4">
+          <span class="text-2xl">🥑</span>
+          <div>
+            <div class="text-xs font-bold">Hass Avocado</div>
+            <div class="text-[9px] font-semibold text-emerald-600">Healthy Fats + Potassium</div>
+          </div>
+        </div>
+
+        <!-- Floating Token 2: Baby Spinach (Food Waste Alert) -->
+        <div class="floating-token animate-float-2 -bottom-2 -left-2">
+          <span class="text-2xl">🌱</span>
+          <div>
+            <div class="text-xs font-bold">Baby Spinach</div>
+            <div class="text-[9px] font-bold px-1.5 py-0.5 rounded text-red-600 bg-red-100 dark:bg-red-950/60">Expiring in 24h</div>
+          </div>
+        </div>
+
+        <!-- Floating Token 3: Quinoa -->
+        <div class="floating-token animate-float-3 top-6 -right-4">
+          <span class="text-2xl">🌾</span>
+          <div>
+            <div class="text-xs font-bold">Organic Quinoa</div>
+            <div class="text-[9px] font-semibold text-amber-600">Complex Carbs + Fiber</div>
+          </div>
+        </div>
+
+        <!-- Floating Token 4: VisionScan Scanner -->
+        <div class="floating-token animate-float-1 -bottom-6 right-6 border-emerald-500">
+          <span class="text-xl">📷</span>
+          <div>
+            <div class="text-xs font-bold">VisionScan Active</div>
+            <div class="text-[9px] font-semibold text-emerald-500">4 Items Detected (97%)</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PROBLEM / SOLUTION MATRIX ================= -->
+  <section class="py-16 px-4 sm:px-6 border-t" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider" style="color: var(--brand-forest);">Systemic Kitchen Friction</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Why Healthy Cooking Breaks Down</h2>
+        <p class="text-xs sm:text-sm mt-2" style="color: var(--text-muted);">BITE & BLISS targets the four fatal hurdles that derail good nutritional intentions.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="card p-6">
+          <div class="text-3xl mb-3">🗑️</div>
+          <div class="text-xs font-bold uppercase text-red-500 mb-1">Pain Point 01</div>
+          <h3 class="text-base font-bold mb-2">Food Waste & Spoiled Produce</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            Veggies spoil in crisper drawers while you stare into the fridge wondering what to cook, ending in another regretful takeout order.
+          </p>
+          <div class="mt-4 pt-3 border-t text-xs font-semibold text-emerald-600" style="border-color: var(--border-subtle);">
+            ✨ B&B Solution: Smart Pantry flags expiring produce and prioritizes it first.
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <div class="text-3xl mb-3">😵‍💫</div>
+          <div class="text-xs font-bold uppercase text-red-500 mb-1">Pain Point 02</div>
+          <h3 class="text-base font-bold mb-2">Nutrition Confusion & Math Fatigue</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            Weighing seeds and manually counting calorie spreadsheets creates obsessive burnout rather than sustainable lifestyle wellness.
+          </p>
+          <div class="mt-4 pt-3 border-t text-xs font-semibold text-emerald-600" style="border-color: var(--border-subtle);">
+            ✨ B&B Solution: Automatic Mifflin-St Jeor macro balancing tailored to your physiology.
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <div class="text-3xl mb-3">⚠️</div>
+          <div class="text-xs font-bold uppercase text-red-500 mb-1">Pain Point 03</div>
+          <h3 class="text-base font-bold mb-2">Conditions & Hidden Allergens</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            Managing PCOS, diabetes, or celiac disease means generic online recipes are loaded with dangerous sugars and hidden inflammatory allergens.
+          </p>
+          <div class="mt-4 pt-3 border-t text-xs font-semibold text-emerald-600" style="border-color: var(--border-subtle);">
+            ✨ B&B Solution: Safety Shield with deterministic, permanent allergen exclusions.
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <div class="text-3xl mb-3">⏰</div>
+          <div class="text-xs font-bold uppercase text-red-500 mb-1">Pain Point 04</div>
+          <h3 class="text-base font-bold mb-2">Time-Starved Weeknights</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            After a grueling workday, 90-minute elaborate recipes are completely unrealistic, leading to instant convenience food compromises.
+          </p>
+          <div class="mt-4 pt-3 border-t text-xs font-semibold text-emerald-600" style="border-color: var(--border-subtle);">
+            ✨ B&B Solution: 20-minute rapid recipes synthesized solely from ingredients you already own.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4-STEP HOW IT WORKS ================= -->
+  <section class="py-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-14">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider" style="color: var(--brand-forest);">The 4-Step Culinary Engine</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">From Kitchen Clutter to Dinner in 4 Steps</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        
+        <div class="card p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center font-extrabold text-white text-lg mb-4" style="background-color: var(--brand-forest);">1</div>
+          <h3 class="text-sm font-bold mb-1.5">Set Health Goals</h3>
+          <p class="text-xs" style="color: var(--text-muted);">Define target macros, chronic health parameters (PCOS, diabetes, hypertension), and severe allergies.</p>
+        </div>
+
+        <div class="card p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center font-extrabold text-stone-900 text-lg mb-4" style="background-color: var(--accent-champagne);">2</div>
+          <h3 class="text-sm font-bold mb-1.5">Add Kitchen Assets</h3>
+          <p class="text-xs" style="color: var(--text-muted);">Type ingredients with fuzzy suggestions or snap a photo of your fridge using the VisionScan camera.</p>
+        </div>
+
+        <div class="card p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center font-extrabold text-white text-lg mb-4" style="background-color: var(--vitality-sprout);">3</div>
+          <h3 class="text-sm font-bold mb-1.5">Synthesize Recipes</h3>
+          <p class="text-xs" style="color: var(--text-muted);">AI generates meals using 80%+ of what you already have, flagging any missing grocery items.</p>
+        </div>
+
+        <div class="card p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center font-extrabold text-white text-lg mb-4" style="background-color: #225C47;">4</div>
+          <h3 class="text-sm font-bold mb-1.5">Cook with Bliss AI</h3>
+          <p class="text-xs" style="color: var(--text-muted);">Follow cooking timers, scale portions dynamically, request allergen-safe substitutions, and log macros in 1 click.</p>
+        </div>
+
+      </div>
+
+      <div class="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="onboarding.html" class="btn-primary">
+          Begin 9-Step Onboarding →
+        </a>
+        <a href="reviews.html" class="btn-secondary">
+          Explore Famous Recipes & Reviews ★
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEY FEATURES GRID ================= -->
+  <section class="py-16 px-4 sm:px-6 border-t" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider" style="color: var(--brand-forest);">Platform Architecture</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Core Intelligence Pillars</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="card p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-emerald-100 dark:bg-emerald-950/60">🥑</div>
+          <h3 class="text-base font-bold">Smart Pantry & VisionScan</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            Point your camera at the fridge. Computer vision detects shelf assets, tags confidence ratings, and flags items close to expiry to combat household food waste.
+          </p>
+        </div>
+
+        <div class="card p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-red-100 dark:bg-red-950/60">🛡️</div>
+          <h3 class="text-base font-bold">Safety-First Allergen Shield</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            Severe allergies are never buried. Our deterministic safety watchdog actively intercepts risky substitutions in chat and permanently filters unsafe recipes.
+          </p>
+        </div>
+
+        <div class="card p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-amber-100 dark:bg-amber-950/60">✨</div>
+          <h3 class="text-base font-bold">Bliss AI Cooking Co-Pilot</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            Context-aware culinary assistant in your pocket. Ask for spice tweaks, sodium reductions for hypertension, or batch cooking tips with 1-click recipe updates.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMMUNITY SPOTLIGHT CALLOUT ================= -->
+  <section class="py-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto rounded-3xl p-8 sm:p-12 border relative overflow-hidden" style="background: linear-gradient(135deg, rgba(24, 69, 52, 0.05), rgba(46, 184, 114, 0.08)); border-color: var(--vitality-sprout);">
+      <div class="max-w-2xl space-y-4">
+        <span class="badge-goal">★ Community Favorites & Ratings</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Tested by 10,000+ Home Cooks & Dietitians</h2>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+          Every recipe on BITE & BLISS is backed by verified community reviews, certified nutrition badges (PCOS Safe, Low-GI, Dairy-Free), and honest feedback.
+        </p>
+        <div class="pt-2">
+          <a href="reviews.html" class="btn-primary">
+            Browse Famous Recipes & Reviews →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="py-12 px-4 sm:px-6 border-t mt-auto" style="background-color: var(--bg-canvas); border-color: var(--border-subtle);">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs" style="color: var(--text-muted);">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-sm" style="color: var(--brand-forest);">BITE & BLISS</span>
+        <span>© 2026. Defying culinary gravity.</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="onboarding.html" class="hover:underline">Onboarding</a>
+        <a href="kitchen.html" class="hover:underline">Kitchen App</a>
+        <a href="reviews.html" class="hover:underline">Reviews & Famous Recipes</a>
+      </div>
+      <div class="text-[11px] max-w-xs text-center md:text-right" style="color: var(--text-faint);">
+        Medical Disclaimer: General nutritional guidance. Consult a medical physician for acute clinical conditions.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= AUTH MODAL ================= -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-box">
+      
+      <div class="flex items-center justify-between mb-4">
+        <div class="brand-emblem">B</div>
+        <button onclick="closeAuthModal()" class="text-sm font-bold p-1 hover:opacity-75">✕</button>
+      </div>
+
+      <h3 id="auth-modal-title" class="text-lg font-extrabold mb-1">Welcome Back to BITE & BLISS</h3>
+      <p class="text-xs mb-4" style="color: var(--text-muted);">Sign in to access your saved pantry assets, health profile, and recipes.</p>
+
+      <!-- Tabs Switcher -->
+      <div class="flex items-center gap-2 mb-4 p-1 rounded-xl bg-black/5 dark:bg-white/5">
+        <button onclick="switchAuthTab('login')" id="tab-login-btn" class="px-4 py-2 font-bold text-xs rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200">
+          Log In
+        </button>
+        <button onclick="switchAuthTab('register')" id="tab-register-btn" class="px-4 py-2 font-medium text-xs rounded-lg text-stone-500 hover:text-stone-800">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="auth-login-form" onsubmit="handleLoginSubmit(event)" class="space-y-3">
+        <div id="login-error" class="p-2.5 rounded-lg text-xs bg-red-100 dark:bg-red-950/60 text-red-600 hidden"></div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Email Address</label>
+          <input type="email" id="login-email" required class="w-full text-xs p-2.5 rounded-xl border bg-transparent focus:ring-2 focus:ring-emerald-500" style="border-color: var(--border-subtle);" placeholder="alex@bitebliss.ai" value="alex@bitebliss.ai">
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Password</label>
+          <div class="relative">
+            <input type="password" id="login-password" required class="w-full text-xs p-2.5 rounded-xl border bg-transparent focus:ring-2 focus:ring-emerald-500" style="border-color: var(--border-subtle);" value="PantryChef2026!">
+            <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute right-3 top-2.5 text-xs text-stone-400">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full mt-2">Log In & Open Kitchen →</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="auth-register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-3 hidden">
+        <div id="reg-error" class="p-2.5 rounded-lg text-xs bg-red-100 dark:bg-red-950/60 text-red-600 hidden"></div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Full Name</label>
+          <input type="text" id="reg-name" required class="w-full text-xs p-2.5 rounded-xl border bg-transparent focus:ring-2 focus:ring-emerald-500" style="border-color: var(--border-subtle);" placeholder="Alex Rivera">
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Email Address</label>
+          <input type="email" id="reg-email" required class="w-full text-xs p-2.5 rounded-xl border bg-transparent focus:ring-2 focus:ring-emerald-500" style="border-color: var(--border-subtle);" placeholder="name@example.com">
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Password (Min. 8 characters)</label>
+          <div class="relative">
+            <input type="password" id="reg-password" minlength="8" required class="w-full text-xs p-2.5 rounded-xl border bg-transparent focus:ring-2 focus:ring-emerald-500" style="border-color: var(--border-subtle);" placeholder="••••••••">
+            <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="absolute right-3 top-2.5 text-xs text-stone-400">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full mt-2">Create Account & Profile →</button>
+      </form>
+
+      <!-- Guest Sandbox Link -->
+      <div class="mt-4 pt-3 border-t text-center" style="border-color: var(--border-subtle);">
+        <button onclick="handleGuestLogin()" class="text-xs font-semibold hover:underline text-emerald-600">
+          ⚡ Or continue as Guest (Instant trial without signing up)
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const headlines = [
+      "Unlock Your Personalized Path to Healthy Eating.",
+      "Defy the Rules of Cooking with Weightless AI Precision.",
+      "Your Pantry. Your Goals. Your Perfect Recipe."
+    ];
+
+    function setHeadline(index) {
+      document.getElementById('hero-headline').textContent = headlines[index];
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById(`hbtn-${i}`);
+        if (i === index) {
+          btn.className = "text-[11px] px-2 py-0.5 rounded border font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300";
+        } else {
+          btn.className = "text-[11px] px-2 py-0.5 rounded border font-medium text-stone-500";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

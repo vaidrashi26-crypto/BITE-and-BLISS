@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: bite_bliss_mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: bite_bliss_db
+    volumes:
+      - mongo_data:/data/db
+
+  mongo-express:
+    image: mongo-express:1.0.0-alpha.4
+    container_name: bite_bliss_mongo_express
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongodb
+      ME_CONFIG_MONGODB_PORT: 27017
+      ME_CONFIG_BASICAUTH: "false"
+    depends_on:
+      - mongodb
+
+  backend:
+    build: .
+    container_name: bite_bliss_django_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: bite-bliss-defying-gravity-secret-key-2026-production
+      DEBUG: "True"
+      ALLOWED_HOSTS: "*"
+      MONGO_URI: mongodb://mongodb:27017
+      MONGO_DB_NAME: bite_bliss_db
+    volumes:
+      - .:/app
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo_data:
