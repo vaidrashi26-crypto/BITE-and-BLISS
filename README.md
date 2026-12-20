@@ -1,7 +1,60 @@
-# BITE & BLISS — Python Django & MongoDB Backend
+<div align="center">
 
-AI-Powered Personal Nutrition, Smart Pantry Recipe Generation & Health Profiling Platform REST API.
+# 🍽️ BITE&BLISS
+### *Smart Pantry-to-Plate AI Recipe Generator & Nutrition Planner*
 
+[![ReactJS](https://img.shields.io/badge/Frontend-ReactJS-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Django](https://img.shields.io/badge/Backend-Django-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Python](https://img.shields.io/badge/AI%2FML-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+
+*Turning everyday pantry ingredients into personalized, nutritious meals — zero guesswork, less food waste.*
+
+[Explore Features](#-features) · [Tech Stack](#-tech-stack) · [Getting Started](#-getting-started) · [Roadmap](#-roadmap) · [Creator](#-meet-the-creator)
+
+</div>
+
+---
+
+## 🌟 About The Project
+
+**BITE&BLISS** is an AI-powered nutrition and meal-planning web application built as a second-year B.Tech Computer Science and Engineering mini-project at **Galgotias College of Engineering and Technology (GCET)**.
+
+Instead of scrolling endlessly through generic recipe sites only to realize you're missing half the ingredients, BITE&BLISS flips the script: **start with what you already have**, and let NLP and Computer Vision handle the rest.
+
+---
+
+## ✨ Features
+
+* 🥕 **Pantry-to-Plate Recipe Generation** — Input the ingredients sitting in your kitchen and instantly get tailored, step-by-step recipes.
+* 📸 **Smart Ingredient Recognition (Computer Vision)** — Snap or upload a photo of your pantry items so the app identifies them for you automatically.
+* 💬 **Conversational Search (NLP)** — Ask in plain language (e.g., *"quick high-protein vegetarian dinner under 20 minutes"*) and get smart, filtered results.
+* 📅 **Personalized Meal Planning** — Build structured daily or weekly meal plans matched to your dietary preferences and nutrition goals.
+* 📱 **Responsive & Clean UI** — Smooth, mobile-friendly ReactJS interface built for quick browsing while cooking.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| 🎨 **Frontend** | ReactJS, HTML5, CSS3, JavaScript |
+| ⚙️ **Backend** | Python, Django |
+| 🗄️ **Database** | MongoDB |
+| 🧠 **AI / ML** | Natural Language Processing (NLP), Computer Vision |
+
+---
+
+## 📂 Project Structure
+
+```text
+bite-and-bliss/
+├── frontend/          # ReactJS UI components, pages & API services
+├── backend/           # Django backend (REST APIs, views & DB integration)
+├── ml_models/         # NLP & Computer Vision pipelines / utilities
+├── .env.example       # Environment variable template
+├── requirements.txt   # Python dependencies
+└── README.md
 ---
 
 ## 🌟 Architectural Highlights
@@ -16,7 +69,6 @@ AI-Powered Personal Nutrition, Smart Pantry Recipe Generation & Health Profiling
 
 ## 📂 Project Architecture
 
-```
 backend/
 ├── Dockerfile                   # Python 3.11 container definition
 ├── docker-compose.yml           # Django API + MongoDB 7.0 + Mongo Express Admin
@@ -40,6 +92,19 @@ backend/
 ```
 
 ---
+# 🚀 Getting Started
+
+Follow the collapsible steps below to run BITE&BLISS locally on your machine.
+
+📋 Prerequisites:
+
+Make sure you have the following installed:
+
+Node.js (v18+ recommended) & npm
+
+Python (3.10+)
+
+MongoDB (local instance or a MongoDB Atlas connection string)
 
 ## 🚀 Quick Start Guide
 
@@ -145,4 +210,24 @@ The Safety Watchdog intercepts and returns:
   }
 }
 ```
+# 🗺️ Roadmap
+[x] Core ReactJS frontend & Django backend setup
 
+[x] MongoDB database integration
+
+[x] Pantry-based recipe generation
+
+[ ] Macro & calorie breakdown per generated meal
+
+[ ] Grocery list export for missing ingredients
+
+[ ] Saved favorites & custom user collections
+
+[ ] One-click cloud deployment
+
+# 👩‍💻 Meet the Creator
+Rashi Vaid
+B.Tech CSE, Galgotias College of Engineering and Technology (GCET)
+
+⭐ If you found BITE&BLISS interesting, give it a star on GitHub!
+Made with ❤️ and lots of ☕
