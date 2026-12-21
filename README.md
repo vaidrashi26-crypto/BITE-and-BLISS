@@ -217,13 +217,13 @@ The Safety Watchdog intercepts and returns:
 
 [x] Pantry-based recipe generation
 
-[ ] Macro & calorie breakdown per generated meal
+[* ] Macro & calorie breakdown per generated meal
 
-[ ] Grocery list export for missing ingredients
+[* ] Grocery list export for missing ingredients
 
-[ ] Saved favorites & custom user collections
+[* ] Saved favorites & custom user collections
 
-[ ] One-click cloud deployment
+[* ] One-click cloud deployment
 
 # 👩‍💻 Meet the Creator
 Rashi Vaid
